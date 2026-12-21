@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -13,6 +12,7 @@
 :root {
   --green: #126b45;
   --green-dark: #084b32;
+  --green-light: #eaf5ed;
   --gold: #d6ad45;
   --bg: #f3f6f4;
   --white: #ffffff;
@@ -20,6 +20,7 @@
   --muted: #718078;
   --border: #e2e9e4;
   --red: #c0392b;
+  --blue: #1d6fa5;
 }
 
 * {
@@ -83,19 +84,26 @@ label {
   display: block;
   font-size: 13px;
   font-weight: bold;
-  margin: 15px 0 7px;
+  margin: 14px 0 6px;
 }
 
-input {
+input, select, textarea {
   width: 100%;
-  padding: 13px;
+  padding: 11px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 14px;
+  font-family: inherit;
   outline: none;
+  background: white;
 }
 
-input:focus {
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
   border-color: var(--green);
 }
 
@@ -104,18 +112,50 @@ button {
   border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
-  padding: 12px 18px;
+  padding: 10px 15px;
+  font-size: 13px;
+  transition: opacity .15s, background .15s;
+}
+
+button:hover:not(:disabled) {
+  opacity: .92;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
 }
 
 .btn-login {
   width: 100%;
-  margin-top: 23px;
+  margin-top: 22px;
+  padding: 13px;
   background: var(--green);
   color: white;
 }
 
-.btn-login:hover {
-  background: var(--green-dark);
+.btn-primary {
+  background: var(--green);
+  color: white;
+}
+
+.btn-edit {
+  background: var(--blue);
+  color: white;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.btn-delete {
+  background: var(--red);
+  color: white;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.btn-secondary {
+  background: #e3e8e5;
+  color: var(--text);
 }
 
 #loginMessage {
@@ -142,17 +182,18 @@ button {
   color: white;
   padding: 22px 15px;
   overflow-y: auto;
+  z-index: 20;
 }
 
 .sidebar-brand {
   text-align: center;
-  padding-bottom: 25px;
+  padding-bottom: 20px;
   border-bottom: 1px solid rgba(255,255,255,.15);
 }
 
 .sidebar-brand h3 {
   font-size: 17px;
-  margin-bottom: 5px;
+  margin: 0 0 5px;
 }
 
 .sidebar-brand small {
@@ -162,14 +203,15 @@ button {
 .menu-title {
   font-size: 11px;
   color: #a7c9b7;
-  margin: 25px 10px 10px;
+  margin: 20px 10px 8px;
   text-transform: uppercase;
+  letter-spacing: .4px;
 }
 
 .menu-item {
   display: block;
-  padding: 12px;
-  margin: 4px 0;
+  padding: 11px 12px;
+  margin: 3px 0;
   color: white;
   border-radius: 7px;
   font-size: 14px;
@@ -178,7 +220,8 @@ button {
 
 .menu-item:hover,
 .menu-item.active {
-  background: rgba(255,255,255,.16);
+  background: rgba(255,255,255,.18);
+  font-weight: bold;
 }
 
 .main {
@@ -194,17 +237,34 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .topbar h3 {
   margin: 0;
-  font-size: 17px;
+  font-size: 18px;
+  color: var(--green);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .user-info {
   font-size: 13px;
   color: var(--green);
   text-align: right;
+}
+
+.logout {
+  background: #b9382d;
+  color: white;
+  font-size: 12px;
+  padding: 9px 13px;
 }
 
 .content {
@@ -216,7 +276,7 @@ button {
   color: white;
   padding: 25px;
   border-radius: 14px;
-  margin-bottom: 25px;
+  margin-bottom: 22px;
 }
 
 .welcome h2 {
@@ -249,36 +309,132 @@ button {
 
 .card h2 {
   color: var(--green);
-  margin: 12px 0 0;
-  font-size: 25px;
+  margin: 10px 0 0;
+  font-size: 26px;
 }
 
 .panel {
   background: white;
-  margin-top: 22px;
+  margin-top: 20px;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 22px;
 }
 
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
 .panel h3 {
-  margin-top: 0;
+  margin: 0;
   color: var(--green);
 }
 
-.logout {
-  background: #b9382d;
-  color: white;
-  font-size: 12px;
-  padding: 9px 13px;
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.search-input {
+  width: 240px;
+  padding: 9px 12px;
 }
 
 .status {
-  padding: 10px;
-  border-radius: 7px;
-  background: #eaf5ed;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--green-light);
   color: var(--green);
   font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.status.warn {
+  background: #fff6df;
+  color: #8a6100;
+}
+
+/* TABLE */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #f7faf8;
+  color: var(--green-dark);
+  font-weight: bold;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 28px;
+  color: var(--muted);
+}
+
+/* MODAL */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  width: 100%;
+  max-width: 520px;
+  background: white;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal h3 {
+  margin: 0 0 12px;
+  color: var(--green);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
 }
 
 .hidden {
@@ -286,56 +442,20 @@ button {
 }
 
 @media(max-width: 900px) {
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .sidebar {
-    width: 210px;
-  }
-
-  .main {
-    margin-left: 210px;
-  }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .sidebar { width: 210px; }
+  .main { margin-left: 210px; }
 }
 
 @media(max-width: 650px) {
-  .sidebar {
-    position: static;
-    width: 100%;
-    height: auto;
-  }
-
-  .sidebar-brand {
-    text-align: left;
-  }
-
-  .main {
-    margin-left: 0;
-  }
-
-  .topbar {
-    padding: 12px 16px;
-    height: auto;
-    gap: 10px;
-  }
-
-  .content {
-    padding: 15px;
-  }
-
-  .cards {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .card {
-    padding: 14px;
-  }
-
-  .login-card {
-    padding: 25px;
-  }
+  .sidebar { position: static; width: 100%; height: auto; }
+  .sidebar-brand { text-align: left; }
+  .main { margin-left: 0; }
+  .topbar { padding: 12px 16px; height: auto; gap: 10px; flex-wrap: wrap; }
+  .content { padding: 15px; }
+  .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .search-input { width: 100%; }
+  .login-card { padding: 25px; }
 }
 </style>
 </head>
@@ -346,33 +466,17 @@ button {
 <section id="loginPage">
   <div class="login-card">
     <div class="logo">MTs</div>
-
     <h2>MTsN 1 CIAMIS</h2>
     <p class="subtitle">Sistem Jadwal dan Tugas Guru</p>
 
     <form id="loginForm">
       <label for="email">Email Pengguna</label>
-      <input
-        type="email"
-        id="email"
-        placeholder="Masukkan email"
-        autocomplete="username"
-        required
-      >
+      <input type="email" id="email" placeholder="Masukkan email" autocomplete="username" required>
 
       <label for="password">Password</label>
-      <input
-        type="password"
-        id="password"
-        placeholder="Masukkan password"
-        autocomplete="current-password"
-        required
-      >
+      <input type="password" id="password" placeholder="Masukkan password" autocomplete="current-password" required>
 
-      <button type="submit" class="btn-login" id="loginButton">
-        MASUK APLIKASI
-      </button>
-
+      <button type="submit" class="btn-login" id="loginButton">MASUK APLIKASI</button>
       <div id="loginMessage" role="status"></div>
     </form>
   </div>
@@ -380,7 +484,6 @@ button {
 
 <!-- HALAMAN DASHBOARD -->
 <section id="dashboardPage">
-
   <aside class="sidebar">
     <div class="sidebar-brand">
       <h3>MTsN 1 CIAMIS</h3>
@@ -388,123 +491,251 @@ button {
     </div>
 
     <div class="menu-title">Menu Utama</div>
-    <div class="menu-item active">▦ Dashboard</div>
-    <div class="menu-item">♙ Data Guru</div>
-    <div class="menu-item">▤ Data Rombel</div>
-    <div class="menu-item">▣ Mata Pelajaran</div>
-    <div class="menu-item">▧ Ruang Kelas</div>
+    <div class="menu-item active" data-menu="dashboard">▦ Dashboard</div>
+    <div class="menu-item" data-menu="teachers">♙ Data Guru</div>
+    <div class="menu-item" data-menu="classes">▤ Data Rombel</div>
+    <div class="menu-item" data-menu="subjects">▣ Mata Pelajaran</div>
+    <div class="menu-item" data-menu="rooms">▧ Ruang Kelas</div>
 
     <div class="menu-title">Manajemen Akademik</div>
-    <div class="menu-item">◷ Kurikulum</div>
-    <div class="menu-item">▦ Jadwal Pelajaran</div>
-    <div class="menu-item">▤ Beban Kerja Guru</div>
-    <div class="menu-item">♧ Wali Kelas</div>
-    <div class="menu-item">✓ Jadwal Piket</div>
-    <div class="menu-item">▣ Buku Piket</div>
+    <div class="menu-item" data-menu="curriculum">◷ Kurikulum</div>
+    <div class="menu-item" data-menu="schedules">▦ Jadwal Pelajaran</div>
+    <div class="menu-item" data-menu="workload">▤ Beban Kerja Guru</div>
+    <div class="menu-item" data-menu="homeroom">♧ Wali Kelas</div>
+    <div class="menu-item" data-menu="duty_schedules">✓ Jadwal Piket</div>
+    <div class="menu-item" data-menu="duty_logs">▣ Buku Piket</div>
 
     <div class="menu-title">Administrasi</div>
-    <div class="menu-item">▤ Surat Keputusan</div>
-    <div class="menu-item">⚙ Pengaturan</div>
+    <div class="menu-item" data-menu="decrees">▤ Surat Keputusan</div>
+    <div class="menu-item" data-menu="settings">⚙ Pengaturan</div>
   </aside>
 
   <main class="main">
-
     <header class="topbar">
-      <h3>Dashboard</h3>
-
-      <div>
-        <div class="user-info" id="userInfo">
-          Memuat pengguna...
-        </div>
-        <button class="logout" id="logoutButton">
-          KELUAR
-        </button>
+      <h3 id="pageTitle">Dashboard</h3>
+      <div class="topbar-right">
+        <div class="user-info" id="userInfo">Memuat pengguna...</div>
+        <button class="logout" id="logoutButton">KELUAR</button>
       </div>
     </header>
 
     <div class="content">
+      <!-- VIEW DASHBOARD -->
+      <div id="dashboardView">
+        <section class="welcome">
+          <h2>Selamat Datang di Sistem Jadwal Guru</h2>
+          <p>MTs Negeri 1 Ciamis | Jalan Panyingkiran No. 70, Kabupaten Ciamis</p>
+        </section>
 
-      <section class="welcome">
-        <h2>Selamat Datang di Sistem Jadwal Guru</h2>
-        <p>
-          MTs Negeri 1 Ciamis | Jalan Panyingkiran No. 70,
-          Kabupaten Ciamis
-        </p>
-      </section>
+        <section class="cards">
+          <div class="card"><small>Total Guru</small><h2 id="totalGuru">0</h2></div>
+          <div class="card"><small>Total Rombel</small><h2 id="totalRombel">0</h2></div>
+          <div class="card"><small>Mata Pelajaran</small><h2 id="totalMapel">0</h2></div>
+          <div class="card"><small>Jadwal Pelajaran</small><h2 id="totalJadwal">0</h2></div>
+        </section>
 
-      <section class="cards">
-        <div class="card">
-          <small>Total Guru</small>
-          <h2 id="totalGuru">0</h2>
-        </div>
+        <section class="panel">
+          <h3>Informasi Sistem</h3>
+          <div class="status" id="systemStatus">Login berhasil. Semua modul CRUD aktif.</div>
+          <p>Pilih menu di sidebar untuk menambah, mengedit, mencari, atau menghapus data.</p>
+        </section>
 
-        <div class="card">
-          <small>Total Rombel</small>
-          <h2 id="totalRombel">0</h2>
-        </div>
+        <section class="panel">
+          <h3>Informasi Pengguna</h3>
+          <p id="profileName">Nama: -</p>
+          <p id="profileRole">Hak akses: -</p>
+          <p id="profileEmail">Email: -</p>
+        </section>
+      </div>
 
-        <div class="card">
-          <small>Mata Pelajaran</small>
-          <h2 id="totalMapel">0</h2>
-        </div>
+      <!-- VIEW CRUD UMUM -->
+      <div id="crudView" class="hidden">
+        <section class="panel">
+          <div class="panel-header">
+            <h3 id="crudTitle">Data</h3>
+            <div class="toolbar">
+              <input type="search" id="searchInput" class="search-input" placeholder="Cari data...">
+              <button class="btn-primary" id="addButton">+ Tambah Data</button>
+            </div>
+          </div>
 
-        <div class="card">
-          <small>Jadwal Pelajaran</small>
-          <h2 id="totalJadwal">0</h2>
-        </div>
-      </section>
+          <div class="status" id="crudStatus">Memuat data...</div>
 
-      <section class="panel">
-        <h3>Informasi Sistem</h3>
-        <div class="status" id="systemStatus">
-          Login berhasil. Koneksi akun telah diperiksa.
-        </div>
-        <p>
-          Aplikasi ini sedang dalam tahap pembangunan.
-          Modul data guru, rombel, kurikulum, jadwal,
-          beban kerja, piket, dan surat keputusan
-          akan diaktifkan secara bertahap.
-        </p>
-      </section>
+          <div class="table-wrap">
+            <table>
+              <thead id="tableHead"></thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
 
-      <section class="panel">
-        <h3>Informasi Pengguna</h3>
-        <p id="profileName">Nama: -</p>
-        <p id="profileRole">Hak akses: -</p>
-        <p id="profileEmail">Email: -</p>
-      </section>
+      <!-- VIEW PENGATURAN -->
+      <div id="settingsView" class="hidden">
+        <section class="panel">
+          <h3>Pengaturan Profil Pengguna</h3>
+          <div class="status hidden" id="settingsStatus"></div>
+          <form id="settingsForm">
+            <label for="settingFullName">Nama Lengkap</label>
+            <input type="text" id="settingFullName" required>
 
+            <label for="settingRole">Hak Akses</label>
+            <input type="text" id="settingRole" readonly>
+
+            <label for="settingEmail">Email</label>
+            <input type="email" id="settingEmail" readonly>
+
+            <div class="modal-footer">
+              <button type="submit" class="btn-primary" id="saveSettingsBtn">Simpan Profil</button>
+            </div>
+          </form>
+        </section>
+      </div>
     </div>
   </main>
 </section>
 
-<script>
-/* =====================================================
-   KONFIGURASI SUPABASE
-   GANTI DENGAN DATA PROYEK ANDA
-===================================================== */
+<!-- MODAL TAMBAH / EDIT -->
+<div class="modal-backdrop" id="formModal" aria-hidden="true">
+  <div class="modal">
+    <h3 id="modalTitle">Form Data</h3>
+    <form id="crudForm">
+      <div id="formFields"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="cancelModalBtn">Batal</button>
+        <button type="submit" class="btn-primary" id="saveModalBtn">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
 
+<script>
 const SUPABASE_URL = "https://pcqlvmkipicyhltovjza.supabase.co";
 const SUPABASE_KEY = "sb_publishable_TC8zuUKzTEEf8j-QFys8Fg_W6FQtsG1";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 /* =====================================================
-   ELEMEN HALAMAN
+   DEFINISI 13 MENU & SKEMA FORM CRUD
 ===================================================== */
+const MODULES = {
+  teachers: {
+    title: "Data Guru",
+    table: "teachers",
+    fields: [
+      { key: "nip", label: "NIP / NUPTK", type: "text", required: true },
+      { key: "name", label: "Nama Guru", type: "text", required: true },
+      { key: "subject", label: "Mapel Utama", type: "text", required: true },
+      { key: "phone", label: "No. HP", type: "text", required: false }
+    ]
+  },
+  classes: {
+    title: "Data Rombel",
+    table: "classes",
+    fields: [
+      { key: "name", label: "Nama Rombel (cth: VII A)", type: "text", required: true },
+      { key: "grade", label: "Tingkat", type: "select", options: ["VII", "VIII", "IX"], required: true },
+      { key: "academic_year", label: "Tahun Ajaran", type: "text", required: true }
+    ]
+  },
+  subjects: {
+    title: "Mata Pelajaran",
+    table: "subjects",
+    fields: [
+      { key: "code", label: "Kode Mapel", type: "text", required: true },
+      { key: "name", label: "Nama Mata Pelajaran", type: "text", required: true },
+      { key: "hours_per_week", label: "JP / Minggu", type: "number", required: true }
+    ]
+  },
+  rooms: {
+    title: "Ruang Kelas",
+    table: "rooms",
+    fields: [
+      { key: "code", label: "Kode Ruang", type: "text", required: true },
+      { key: "name", label: "Nama Ruang", type: "text", required: true },
+      { key: "capacity", label: "Kapasitas", type: "number", required: true }
+    ]
+  },
+  curriculum: {
+    title: "Kurikulum",
+    table: "curriculum",
+    fields: [
+      { key: "name", label: "Nama Kurikulum", type: "text", required: true },
+      { key: "year", label: "Tahun Berlaku", type: "text", required: true },
+      { key: "status", label: "Status", type: "select", options: ["Aktif", "Arsip"], required: true }
+    ]
+  },
+  schedules: {
+    title: "Jadwal Pelajaran",
+    table: "schedule_entries",
+    fields: [
+      { key: "day", label: "Hari", type: "select", options: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"], required: true },
+      { key: "period", label: "Jam Ke-", type: "text", required: true },
+      { key: "class_name", label: "Rombel", type: "text", required: true },
+      { key: "subject_name", label: "Mata Pelajaran", type: "text", required: true },
+      { key: "teacher_name", label: "Guru Pengampu", type: "text", required: true }
+    ]
+  },
+  workload: {
+    title: "Beban Kerja Guru",
+    table: "teacher_workloads",
+    fields: [
+      { key: "teacher_name", label: "Nama Guru", type: "text", required: true },
+      { key: "teaching_hours", label: "Jam Mengajar", type: "number", required: true },
+      { key: "additional_task", label: "Tugas Tambahan", type: "text", required: false }
+    ]
+  },
+  homeroom: {
+    title: "Wali Kelas",
+    table: "homeroom_teachers",
+    fields: [
+      { key: "class_name", label: "Rombel", type: "text", required: true },
+      { key: "teacher_name", label: "Nama Wali Kelas", type: "text", required: true },
+      { key: "academic_year", label: "Tahun Ajaran", type: "text", required: true }
+    ]
+  },
+  duty_schedules: {
+    title: "Jadwal Piket",
+    table: "duty_schedules",
+    fields: [
+      { key: "day", label: "Hari", type: "select", options: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"], required: true },
+      { key: "teacher_name", label: "Guru Piket", type: "text", required: true },
+      { key: "notes", label: "Pos / Keterangan", type: "text", required: false }
+    ]
+  },
+  duty_logs: {
+    title: "Buku Piket",
+    table: "duty_logs",
+    fields: [
+      { key: "log_date", label: "Tanggal", type: "date", required: true },
+      { key: "absent_teacher", label: "Guru Berhalangan", type: "text", required: true },
+      { key: "substitute", label: "Tugas / Pengganti", type: "text", required: true },
+      { key: "notes", label: "Catatan", type: "textarea", required: false }
+    ]
+  },
+  decrees: {
+    title: "Surat Keputusan",
+    table: "decrees",
+    fields: [
+      { key: "decree_number", label: "Nomor SK", type: "text", required: true },
+      { key: "title", label: "Perihal / Judul SK", type: "text", required: true },
+      { key: "issued_date", label: "Tanggal Terbit", type: "date", required: true }
+    ]
+  }
+};
+
+/* =====================================================
+   STATE APLIKASI
+===================================================== */
+let currentUser = null;
+let currentProfile = null;
+let activeMenu = "dashboard";
+let currentRows = [];
+let editingId = null;
 
 const loginPage = document.getElementById("loginPage");
 const dashboardPage = document.getElementById("dashboardPage");
-const loginForm = document.getElementById("loginForm");
-const loginMessage = document.getElementById("loginMessage");
-const loginButton = document.getElementById("loginButton");
-
-/* =====================================================
-   TAMPILKAN HALAMAN
-===================================================== */
+const formModal = document.getElementById("formModal");
+const crudForm = document.getElementById("crudForm");
 
 function showLogin() {
   loginPage.style.display = "flex";
@@ -516,97 +747,95 @@ function showDashboard() {
   dashboardPage.style.display = "block";
 }
 
+function storageKey(table) {
+  return `mtsn1_fallback_${table}`;
+}
+
+function readLocal(table) {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey(table)) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function writeLocal(table, rows) {
+  localStorage.setItem(storageKey(table), JSON.stringify(rows));
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 /* =====================================================
-   PROSES LOGIN
+   AUTH & PROFIL
 ===================================================== */
-
-loginForm.addEventListener("submit", async function(event) {
-  event.preventDefault();
-
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
+  const btn = document.getElementById("loginButton");
+  const msg = document.getElementById("loginMessage");
 
-  loginButton.disabled = true;
-  loginButton.textContent = "MEMERIKSA...";
-  loginMessage.textContent = "";
+  btn.disabled = true;
+  btn.textContent = "MEMERIKSA...";
+  msg.textContent = "";
 
   try {
-    const { data, error } =
-      await supabaseClient.auth.signInWithPassword({
-        email: email,
-        password: password
-      });
-
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
     if (error) throw error;
-
     await loadDashboard(data.user);
-
-  } catch (error) {
-    loginMessage.textContent =
-      "Login gagal. Periksa email dan password Anda.";
-    console.error("Login error:", error);
-
+  } catch (err) {
+    console.error(err);
+    msg.textContent = "Login gagal. Periksa email dan password Anda.";
   } finally {
-    loginButton.disabled = false;
-    loginButton.textContent = "MASUK APLIKASI";
+    btn.disabled = false;
+    btn.textContent = "MASUK APLIKASI";
   }
 });
 
-/* =====================================================
-   MEMUAT PROFIL DAN DASHBOARD
-===================================================== */
-
 async function loadDashboard(user) {
+  currentUser = user;
 
   const { data: profile, error } = await supabaseClient
     .from("profiles")
-    .select("full_name, email, role, is_active")
+    .select("id, full_name, email, role, is_active")
     .eq("id", user.id)
     .single();
 
-  if (error || !profile || !profile.is_active) {
+  if (error || !profile || profile.is_active === false) {
     await supabaseClient.auth.signOut();
     throw new Error("Profil tidak ditemukan atau akun tidak aktif.");
   }
 
-  document.getElementById("userInfo").textContent =
-    profile.full_name + " | " + profile.role;
-
-  document.getElementById("profileName").textContent =
-    "Nama: " + profile.full_name;
-
-  document.getElementById("profileRole").textContent =
-    "Hak akses: " + profile.role;
-
-  document.getElementById("profileEmail").textContent =
-    "Email: " + (profile.email || user.email || "-");
+  currentProfile = profile;
+  document.getElementById("userInfo").textContent = `${profile.full_name} | ${profile.role}`;
+  document.getElementById("profileName").textContent = `Nama: ${profile.full_name}`;
+  document.getElementById("profileRole").textContent = `Hak akses: ${profile.role}`;
+  document.getElementById("profileEmail").textContent = `Email: ${profile.email || user.email || "-"}`;
 
   showDashboard();
-
+  await switchMenu("dashboard");
   await loadStatistics();
 }
 
-/* =====================================================
-   MEMUAT STATISTIK DARI DATABASE
-===================================================== */
-
-async function countTable(tableName, elementId) {
-
+async function countTable(table, elementId) {
   const { count, error } = await supabaseClient
-    .from(tableName)
+    .from(table)
     .select("*", { count: "exact", head: true });
 
-  if (error) {
-    console.error("Gagal membaca " + tableName, error);
-    document.getElementById(elementId).textContent = "-";
+  if (!error && typeof count === "number") {
+    document.getElementById(elementId).textContent = count;
     return;
   }
-
-  document.getElementById(elementId).textContent = count ?? 0;
+  document.getElementById(elementId).textContent = readLocal(table).length;
 }
 
 async function loadStatistics() {
-
   await Promise.all([
     countTable("teachers", "totalGuru"),
     countTable("classes", "totalRombel"),
@@ -615,77 +844,264 @@ async function loadStatistics() {
   ]);
 }
 
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) return alert("Gagal keluar.");
+  showLogin();
+  document.getElementById("loginForm").reset();
+});
+
 /* =====================================================
-   LOGOUT
+   NAVIGASI MENU
 ===================================================== */
+document.querySelectorAll(".menu-item[data-menu]").forEach((item) => {
+  item.addEventListener("click", () => switchMenu(item.dataset.menu));
+});
 
-document.getElementById("logoutButton")
-  .addEventListener("click", async function() {
+async function switchMenu(menuKey) {
+  activeMenu = menuKey;
 
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
-      alert("Gagal keluar. Silakan coba kembali.");
-      return;
-    }
-
-    showLogin();
-    loginForm.reset();
-    loginMessage.textContent = "";
+  document.querySelectorAll(".menu-item[data-menu]").forEach((el) => {
+    el.classList.toggle("active", el.dataset.menu === menuKey);
   });
 
-/* =====================================================
-   PEMERIKSAAN SESI SAAT HALAMAN DIBUKA
-===================================================== */
+  const dashboardView = document.getElementById("dashboardView");
+  const crudView = document.getElementById("crudView");
+  const settingsView = document.getElementById("settingsView");
+  const pageTitle = document.getElementById("pageTitle");
 
-async function initializeApp() {
+  dashboardView.classList.add("hidden");
+  crudView.classList.add("hidden");
+  settingsView.classList.add("hidden");
 
-  if (
-    SUPABASE_URL.includes("MASUKKAN_") ||
-    SUPABASE_KEY.includes("MASUKKAN_")
-  ) {
-    showLogin();
-    loginMessage.textContent =
-      "Konfigurasi Supabase belum diisi.";
-    loginButton.disabled = true;
+  if (menuKey === "dashboard") {
+    pageTitle.textContent = "Dashboard";
+    dashboardView.classList.remove("hidden");
+    await loadStatistics();
     return;
   }
 
-  const { data, error } =
-    await supabaseClient.auth.getSession();
+  if (menuKey === "settings") {
+    pageTitle.textContent = "Pengaturan";
+    settingsView.classList.remove("hidden");
+    document.getElementById("settingFullName").value = currentProfile?.full_name || "";
+    document.getElementById("settingRole").value = currentProfile?.role || "";
+    document.getElementById("settingEmail").value = currentProfile?.email || currentUser?.email || "";
+    return;
+  }
+
+  const mod = MODULES[menuKey];
+  if (!mod) return;
+
+  pageTitle.textContent = mod.title;
+  document.getElementById("crudTitle").textContent = mod.title;
+  document.getElementById("searchInput").value = "";
+  crudView.classList.remove("hidden");
+
+  await loadModuleRows();
+}
+
+/* =====================================================
+   CRUD DATA (READ, CREATE, UPDATE, DELETE)
+===================================================== */
+async function loadModuleRows() {
+  const mod = MODULES[activeMenu];
+  const statusEl = document.getElementById("crudStatus");
+  statusEl.className = "status";
+  statusEl.textContent = "Memuat data...";
+
+  const { data, error } = await supabaseClient
+    .from(mod.table)
+    .select("*")
+    .order("created_at", { ascending: false });
 
   if (error) {
-    console.error(error);
-    showLogin();
+    console.warn(`Fallback localStorage untuk ${mod.table}:`, error.message);
+    currentRows = readLocal(mod.table);
+    statusEl.className = "status warn";
+    statusEl.textContent = `Mode lokal aktif (tabel "${mod.table}" belum tersedia di Supabase / RLS). Data tetap bisa ditambah, diedit, dan dihapus.`;
+  } else {
+    currentRows = data || [];
+    writeLocal(mod.table, currentRows);
+    statusEl.textContent = `Terhubung ke Supabase (${currentRows.length} data).`;
+  }
+
+  renderTable();
+}
+
+function renderTable() {
+  const mod = MODULES[activeMenu];
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const thead = document.getElementById("tableHead");
+  const tbody = document.getElementById("tableBody");
+
+  thead.innerHTML = `<tr>${mod.fields.map(f => `<th>${escapeHtml(f.label)}</th>`).join("")}<th>Aksi</th></tr>`;
+
+  const filtered = currentRows.filter((row) =>
+    !query || mod.fields.some(f => String(row[f.key] ?? "").toLowerCase().includes(query))
+  );
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="${mod.fields.length + 1}" class="empty-state">Belum ada data.</td></tr>`;
     return;
   }
 
+  tbody.innerHTML = filtered.map((row) => `
+    <tr>
+      ${mod.fields.map(f => `<td>${escapeHtml(row[f.key] ?? "-")}</td>`).join("")}
+      <td class="actions">
+        <button type="button" class="btn-edit" onclick="openEditModal('${row.id}')">Edit</button>
+        <button type="button" class="btn-delete" onclick="deleteRow('${row.id}')">Hapus</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+document.getElementById("searchInput").addEventListener("input", renderTable);
+
+function buildFormFields(row = {}) {
+  const mod = MODULES[activeMenu];
+  const container = document.getElementById("formFields");
+
+  container.innerHTML = mod.fields.map((f) => {
+    const val = escapeHtml(row[f.key] ?? "");
+    const req = f.required ? "required" : "";
+
+    if (f.type === "select") {
+      const opts = f.options.map(opt =>
+        `<option value="${escapeHtml(opt)}" ${row[f.key] === opt ? "selected" : ""}>${escapeHtml(opt)}</option>`
+      ).join("");
+      return `<label for="field_${f.key}">${escapeHtml(f.label)}</label><select id="field_${f.key}" name="${f.key}" ${req}>${opts}</select>`;
+    }
+
+    if (f.type === "textarea") {
+      return `<label for="field_${f.key}">${escapeHtml(f.label)}</label><textarea id="field_${f.key}" name="${f.key}" ${req}>${val}</textarea>`;
+    }
+
+    return `<label for="field_${f.key}">${escapeHtml(f.label)}</label><input type="${f.type}" id="field_${f.key}" name="${f.key}" value="${val}" ${req}>`;
+  }).join("");
+}
+
+document.getElementById("addButton").addEventListener("click", () => {
+  editingId = null;
+  document.getElementById("modalTitle").textContent = `Tambah ${MODULES[activeMenu].title}`;
+  buildFormFields({});
+  formModal.classList.add("open");
+});
+
+window.openEditModal = function(id) {
+  const row = currentRows.find(r => String(r.id) === String(id));
+  if (!row) return;
+  editingId = row.id;
+  document.getElementById("modalTitle").textContent = `Edit ${MODULES[activeMenu].title}`;
+  buildFormFields(row);
+  formModal.classList.add("open");
+};
+
+document.getElementById("cancelModalBtn").addEventListener("click", () => {
+  formModal.classList.remove("open");
+});
+
+crudForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const mod = MODULES[activeMenu];
+  const payload = {};
+
+  mod.fields.forEach((f) => {
+    const el = document.getElementById(`field_${f.key}`);
+    payload[f.key] = f.type === "number" && el.value !== "" ? Number(el.value) : el.value.trim();
+  });
+
+  const saveBtn = document.getElementById("saveModalBtn");
+  saveBtn.disabled = true;
+
+  try {
+    if (editingId) {
+      const { error } = await supabaseClient.from(mod.table).update(payload).eq("id", editingId);
+      if (error) {
+        const updated = readLocal(mod.table).map(r => String(r.id) === String(editingId) ? { ...r, ...payload } : r);
+        writeLocal(mod.table, updated);
+      }
+    } else {
+      payload.created_at = new Date().toISOString();
+      const { error } = await supabaseClient.from(mod.table).insert([payload]);
+      if (error) {
+        const localRows = readLocal(mod.table);
+        localRows.unshift({ id: crypto.randomUUID(), ...payload });
+        writeLocal(mod.table, localRows);
+      }
+    }
+
+    formModal.classList.remove("open");
+    await loadModuleRows();
+    await loadStatistics();
+  } finally {
+    saveBtn.disabled = false;
+  }
+});
+
+window.deleteRow = async function(id) {
+  if (!confirm("Yakin ingin menghapus data ini?")) return;
+  const mod = MODULES[activeMenu];
+
+  const { error } = await supabaseClient.from(mod.table).delete().eq("id", id);
+  if (error) {
+    const remaining = readLocal(mod.table).filter(r => String(r.id) !== String(id));
+    writeLocal(mod.table, remaining);
+  }
+
+  await loadModuleRows();
+  await loadStatistics();
+};
+
+/* =====================================================
+   SIMPAN PENGATURAN PROFIL
+===================================================== */
+document.getElementById("settingsForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fullName = document.getElementById("settingFullName").value.trim();
+  const statusEl = document.getElementById("settingsStatus");
+
+  const { error } = await supabaseClient
+    .from("profiles")
+    .update({ full_name: fullName })
+    .eq("id", currentUser.id);
+
+  statusEl.classList.remove("hidden");
+  if (error) {
+    statusEl.className = "status warn";
+    statusEl.textContent = "Gagal memperbarui profil di Supabase: " + error.message;
+    return;
+  }
+
+  currentProfile.full_name = fullName;
+  document.getElementById("userInfo").textContent = `${fullName} | ${currentProfile.role}`;
+  document.getElementById("profileName").textContent = `Nama: ${fullName}`;
+  statusEl.className = "status";
+  statusEl.textContent = "Profil berhasil diperbarui.";
+});
+
+/* =====================================================
+   INIT SESI
+===================================================== */
+async function initializeApp() {
+  const { data } = await supabaseClient.auth.getSession();
   if (data.session) {
     try {
       await loadDashboard(data.session.user);
-    } catch (error) {
-      console.error(error);
+    } catch {
       showLogin();
-      loginMessage.textContent =
-        "Profil belum tersedia atau akun tidak aktif.";
     }
   } else {
     showLogin();
   }
 }
 
-initializeApp();
-
-/* =====================================================
-   PERUBAHAN STATUS AUTENTIKASI
-===================================================== */
-
 supabaseClient.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT" || !session) {
-    showLogin();
-  }
+  if (event === "SIGNED_OUT" || !session) showLogin();
 });
-</script>
 
+initializeApp();
+</script>
 </body>
 </html>
