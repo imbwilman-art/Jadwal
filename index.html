@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Jadwal Guru | MTsN 1 Ciamis</title>
+
+<!-- SUPABASE SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --green: #126b45;
+  --green-dark: #084b32;
+  --gold: #d6ad45;
+  --bg: #f3f6f4;
+  --white: #ffffff;
+  --text: #24352c;
+  --muted: #718078;
+  --border: #e2e9e4;
+  --red: #c0392b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* LOGIN */
+#loginPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #084b32, #168454);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 410px;
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.18);
+}
+
+.logo {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  font-weight: bold;
+  border: 4px solid var(--gold);
+}
+
+.login-card h2 {
+  text-align: center;
+  color: var(--green);
+  margin-bottom: 5px;
+}
+
+.login-card .subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 15px 0 7px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--green);
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 12px 18px;
+}
+
+.btn-login {
+  width: 100%;
+  margin-top: 23px;
+  background: var(--green);
+  color: white;
+}
+
+.btn-login:hover {
+  background: var(--green-dark);
+}
+
+#loginMessage {
+  color: var(--red);
+  text-align: center;
+  font-size: 13px;
+  min-height: 18px;
+  margin-top: 12px;
+}
+
+/* DASHBOARD */
+#dashboardPage {
+  display: none;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: var(--green-dark);
+  color: white;
+  padding: 22px 15px;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  text-align: center;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.sidebar-brand h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.sidebar-brand small {
+  color: #cce5d7;
+}
+
+.menu-title {
+  font-size: 11px;
+  color: #a7c9b7;
+  margin: 25px 10px 10px;
+  text-transform: uppercase;
+}
+
+.menu-item {
+  display: block;
+  padding: 12px;
+  margin: 4px 0;
+  color: white;
+  border-radius: 7px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.menu-item:hover,
+.menu-item.active {
+  background: rgba(255,255,255,.16);
+}
+
+.main {
+  margin-left: 250px;
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 70px;
+  padding: 0 28px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.user-info {
+  font-size: 13px;
+  color: var(--green);
+  text-align: right;
+}
+
+.content {
+  padding: 28px;
+}
+
+.welcome {
+  background: linear-gradient(110deg, #126b45, #269764);
+  color: white;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  margin: 0 0 8px;
+}
+
+.welcome p {
+  margin: 0;
+  color: #e0f4e8;
+  font-size: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.03);
+}
+
+.card small {
+  color: var(--muted);
+}
+
+.card h2 {
+  color: var(--green);
+  margin: 12px 0 0;
+  font-size: 25px;
+}
+
+.panel {
+  background: white;
+  margin-top: 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.panel h3 {
+  margin-top: 0;
+  color: var(--green);
+}
+
+.logout {
+  background: #b9382d;
+  color: white;
+  font-size: 12px;
+  padding: 9px 13px;
+}
+
+.status {
+  padding: 10px;
+  border-radius: 7px;
+  background: #eaf5ed;
+  color: var(--green);
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sidebar {
+    width: 210px;
+  }
+
+  .main {
+    margin-left: 210px;
+  }
+}
+
+@media(max-width: 650px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .sidebar-brand {
+    text-align: left;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+    height: auto;
+    gap: 10px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .login-card {
+    padding: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN LOGIN -->
+<section id="loginPage">
+  <div class="login-card">
+    <div class="logo">MTs</div>
+
+    <h2>MTsN 1 CIAMIS</h2>
+    <p class="subtitle">Sistem Jadwal dan Tugas Guru</p>
+
+    <form id="loginForm">
+      <label for="email">Email Pengguna</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Masukkan email"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Masukkan password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit" class="btn-login" id="loginButton">
+        MASUK APLIKASI
+      </button>
+
+      <div id="loginMessage" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<!-- HALAMAN DASHBOARD -->
+<section id="dashboardPage">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <h3>MTsN 1 CIAMIS</h3>
+      <small>Sistem Manajemen Guru</small>
+    </div>
+
+    <div class="menu-title">Menu Utama</div>
+    <div class="menu-item active">▦ Dashboard</div>
+    <div class="menu-item">♙ Data Guru</div>
+    <div class="menu-item">▤ Data Rombel</div>
+    <div class="menu-item">▣ Mata Pelajaran</div>
+    <div class="menu-item">▧ Ruang Kelas</div>
+
+    <div class="menu-title">Manajemen Akademik</div>
+    <div class="menu-item">◷ Kurikulum</div>
+    <div class="menu-item">▦ Jadwal Pelajaran</div>
+    <div class="menu-item">▤ Beban Kerja Guru</div>
+    <div class="menu-item">♧ Wali Kelas</div>
+    <div class="menu-item">✓ Jadwal Piket</div>
+    <div class="menu-item">▣ Buku Piket</div>
+
+    <div class="menu-title">Administrasi</div>
+    <div class="menu-item">▤ Surat Keputusan</div>
+    <div class="menu-item">⚙ Pengaturan</div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <h3>Dashboard</h3>
+
+      <div>
+        <div class="user-info" id="userInfo">
+          Memuat pengguna...
+        </div>
+        <button class="logout" id="logoutButton">
+          KELUAR
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <section class="welcome">
+        <h2>Selamat Datang di Sistem Jadwal Guru</h2>
+        <p>
+          MTs Negeri 1 Ciamis | Jalan Panyingkiran No. 70,
+          Kabupaten Ciamis
+        </p>
+      </section>
+
+      <section class="cards">
+        <div class="card">
+          <small>Total Guru</small>
+          <h2 id="totalGuru">0</h2>
+        </div>
+
+        <div class="card">
+          <small>Total Rombel</small>
+          <h2 id="totalRombel">0</h2>
+        </div>
+
+        <div class="card">
+          <small>Mata Pelajaran</small>
+          <h2 id="totalMapel">0</h2>
+        </div>
+
+        <div class="card">
+          <small>Jadwal Pelajaran</small>
+          <h2 id="totalJadwal">0</h2>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Informasi Sistem</h3>
+        <div class="status" id="systemStatus">
+          Login berhasil. Koneksi akun telah diperiksa.
+        </div>
+        <p>
+          Aplikasi ini sedang dalam tahap pembangunan.
+          Modul data guru, rombel, kurikulum, jadwal,
+          beban kerja, piket, dan surat keputusan
+          akan diaktifkan secara bertahap.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h3>Informasi Pengguna</h3>
+        <p id="profileName">Nama: -</p>
+        <p id="profileRole">Hak akses: -</p>
+        <p id="profileEmail">Email: -</p>
+      </section>
+
+    </div>
+  </main>
+</section>
+
+<script>
+/* =====================================================
+   KONFIGURASI SUPABASE
+   GANTI DENGAN DATA PROYEK ANDA
+===================================================== */
+
+const SUPABASE_URL = "https://pcqlvmkipicyhltovjza.supabase.co";
+const SUPABASE_KEY = "sb_publishable_TC8zuUKzTEEf8j-QFys8Fg_W6FQtsG1";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* =====================================================
+   ELEMEN HALAMAN
+===================================================== */
+
+const loginPage = document.getElementById("loginPage");
+const dashboardPage = document.getElementById("dashboardPage");
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+const loginButton = document.getElementById("loginButton");
+
+/* =====================================================
+   TAMPILKAN HALAMAN
+===================================================== */
+
+function showLogin() {
+  loginPage.style.display = "flex";
+  dashboardPage.style.display = "none";
+}
+
+function showDashboard() {
+  loginPage.style.display = "none";
+  dashboardPage.style.display = "block";
+}
+
+/* =====================================================
+   PROSES LOGIN
+===================================================== */
+
+loginForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  loginButton.disabled = true;
+  loginButton.textContent = "MEMERIKSA...";
+  loginMessage.textContent = "";
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+    if (error) throw error;
+
+    await loadDashboard(data.user);
+
+  } catch (error) {
+    loginMessage.textContent =
+      "Login gagal. Periksa email dan password Anda.";
+    console.error("Login error:", error);
+
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = "MASUK APLIKASI";
+  }
+});
+
+/* =====================================================
+   MEMUAT PROFIL DAN DASHBOARD
+===================================================== */
+
+async function loadDashboard(user) {
+
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("full_name, email, role, is_active")
+    .eq("id", user.id)
+    .single();
+
+  if (error || !profile || !profile.is_active) {
+    await supabaseClient.auth.signOut();
+    throw new Error("Profil tidak ditemukan atau akun tidak aktif.");
+  }
+
+  document.getElementById("userInfo").textContent =
+    profile.full_name + " | " + profile.role;
+
+  document.getElementById("profileName").textContent =
+    "Nama: " + profile.full_name;
+
+  document.getElementById("profileRole").textContent =
+    "Hak akses: " + profile.role;
+
+  document.getElementById("profileEmail").textContent =
+    "Email: " + (profile.email || user.email || "-");
+
+  showDashboard();
+
+  await loadStatistics();
+}
+
+/* =====================================================
+   MEMUAT STATISTIK DARI DATABASE
+===================================================== */
+
+async function countTable(tableName, elementId) {
+
+  const { count, error } = await supabaseClient
+    .from(tableName)
+    .select("*", { count: "exact", head: true });
+
+  if (error) {
+    console.error("Gagal membaca " + tableName, error);
+    document.getElementById(elementId).textContent = "-";
+    return;
+  }
+
+  document.getElementById(elementId).textContent = count ?? 0;
+}
+
+async function loadStatistics() {
+
+  await Promise.all([
+    countTable("teachers", "totalGuru"),
+    countTable("classes", "totalRombel"),
+    countTable("subjects", "totalMapel"),
+    countTable("schedule_entries", "totalJadwal")
+  ]);
+}
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+document.getElementById("logoutButton")
+  .addEventListener("click", async function() {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      alert("Gagal keluar. Silakan coba kembali.");
+      return;
+    }
+
+    showLogin();
+    loginForm.reset();
+    loginMessage.textContent = "";
+  });
+
+/* =====================================================
+   PEMERIKSAAN SESI SAAT HALAMAN DIBUKA
+===================================================== */
+
+async function initializeApp() {
+
+  if (
+    SUPABASE_URL.includes("MASUKKAN_") ||
+    SUPABASE_KEY.includes("MASUKKAN_")
+  ) {
+    showLogin();
+    loginMessage.textContent =
+      "Konfigurasi Supabase belum diisi.";
+    loginButton.disabled = true;
+    return;
+  }
+
+  const { data, error } =
+    await supabaseClient.auth.getSession();
+
+  if (error) {
+    console.error(error);
+    showLogin();
+    return;
+  }
+
+  if (data.session) {
+    try {
+      await loadDashboard(data.session.user);
+    } catch (error) {
+      console.error(error);
+      showLogin();
+      loginMessage.textContent =
+        "Profil belum tersedia atau akun tidak aktif.";
+    }
+  } else {
+    showLogin();
+  }
+}
+
+initializeApp();
+
+/* =====================================================
+   PERUBAHAN STATUS AUTENTIKASI
+===================================================== */
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT" || !session) {
+    showLogin();
+  }
+});
+</script>
+
+</body>
+</html>
